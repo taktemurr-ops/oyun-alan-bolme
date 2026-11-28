@@ -42,6 +42,10 @@ class AreaRules extends GameRules<AreaLevel> {
     if (cells != level.w * level.h) return const Validation.fail('not covered');
     final g = AreaGame(level)..rects = [...level.solution];
     if (!g.won) return const Validation.fail('solution invalid');
+    // Tek çözüm şart (Shikaku): çok çözümlü tahtada ipucu, oyuncunun doğru
+    // bölmesiyle çelişen dikdörtgeni gösterir. Kanıtlanamayan bölüm yeni
+    // tohumla yeniden üretilir.
+    if (!level.unique) return const Validation.fail('not unique');
     return Validation.ok(level.solution.length);
   }
 
